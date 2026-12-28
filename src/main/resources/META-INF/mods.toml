@@ -1,0 +1,27 @@
+
+modLoader="javafml"
+loaderVersion="[47,)"
+license="All Rights Reserved"
+
+[[mods]]
+modId="pocketdoor"
+version="1.0.0"
+displayName="Pocket Door"
+authors="saldice"
+description='''
+A special door that leads to a pocket dimension.
+'''
+
+[[dependencies.pocketdoor]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.pocketdoor]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
