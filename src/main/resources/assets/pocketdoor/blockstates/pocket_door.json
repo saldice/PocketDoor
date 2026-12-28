@@ -128,3 +128,29 @@
     "layer0": "pocketdoor:item/pocket_door"
   }
 }
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IEI",
+    "OPO",
+    "IEI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "E": {
+      "item": "minecraft:ender_pearl"
+    },
+    "O": {
+      "item": "minecraft:obsidian"
+    },
+    "P": {
+      "item": "minecraft:oak_door"
+    }
+  },
+  "result": {
+    "item": "pocketdoor:pocket_door",
+    "count": 1
+  }
+}
