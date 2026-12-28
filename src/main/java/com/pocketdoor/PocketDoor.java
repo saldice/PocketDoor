@@ -1,5 +1,10 @@
 package com.pocketdoor;
 
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -9,6 +14,7 @@ import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.material.MapColor;
+
 import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -21,6 +27,12 @@ import net.minecraftforge.registries.RegistryObject;
 public class PocketDoor {
 
     public static final String MOD_ID = "pocketdoor";
+
+    public static final ResourceKey<Level> POCKET_WORLD =
+        ResourceKey.create(
+            Registries.DIMENSION,
+            new ResourceLocation(MOD_ID, "pocket_world")
+        );
 
     public static final DeferredRegister<Block> BLOCKS =
         DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
