@@ -29,12 +29,12 @@ public class PocketDoor {
     public static final RegistryObject<Block> POCKET_DOOR =
         BLOCKS.register("pocket_door", () ->
             new DoorBlock(
-                BlockSetType.OAK,
                 BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .strength(3.0F)
                     .sound(SoundType.WOOD)
-                    .noOcclusion()
+                    .noOcclusion(),
+                BlockSetType.OAK
             )
         );
 
