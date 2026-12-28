@@ -1,12 +1,12 @@
 package com.pocketdoor;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.BlockStateProperties;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
 
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
@@ -19,18 +19,13 @@ public class PocketDoorEvents {
     @SubscribeEvent
     public static void onDoorClick(PlayerInteractEvent.RightClickBlock event) {
 
-        if (event.getLevel().isClientSide()) {
-            return;
-        }
-
-        if (!(event.getEntity() instanceof ServerPlayer player)) {
-            return;
-        }
+        if (event.getLevel().isClientSide()) return;
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
 
         ServerLevel current = player.serverLevel();
         BlockPos clicked = event.getPos();
 
-        // Возвращение из карманного мира
+        // Возвращение в обычный мир
         if (current.dimension().equals(PocketDoor.POCKET_WORLD)
                 && current.getBlockState(clicked).is(Blocks.GLOWSTONE)) {
 
@@ -39,9 +34,7 @@ public class PocketDoorEvents {
             ServerLevel overworld =
                 player.getServer().getLevel(Level.OVERWORLD);
 
-            if (overworld == null) {
-                return;
-            }
+            if (overworld == null) return;
 
             BlockPos spawn = overworld.getSharedSpawnPos();
 
@@ -53,19 +46,15 @@ public class PocketDoorEvents {
                 player.getYRot(),
                 player.getXRot()
             );
-
             return;
         }
 
-        // Проверяем, что нажали именно нашу дверь
+        // Вход только через нашу дверь
         if (current.getBlockState(clicked).getBlock()
-                != PocketDoor.POCKET_DOOR.get()) {
-            return;
-        }
+                != PocketDoor.POCKET_DOOR.get()) return;
 
         event.setCanceled(true);
 
-        // Верхняя и нижняя половины двери должны иметь один номер
         BlockPos doorPos = clicked;
 
         if (current.getBlockState(clicked)
@@ -74,7 +63,6 @@ public class PocketDoorEvents {
             doorPos = clicked.below();
         }
 
-        // Получаем уникальный номер комнаты
         int roomId = PocketRoomData.getRoomId(
             player.getServer(),
             current.dimension().location(),
@@ -91,12 +79,9 @@ public class PocketDoorEvents {
             return;
         }
 
-        // Каждая комната находится на отдельной площадке
         int roomX = roomId * 32;
-
         BlockPos roomCenter = new BlockPos(roomX, 79, 0);
 
-        // Создаём площадку только при первом посещении
         if (destination.isEmptyBlock(roomCenter)) {
             for (int x = -4; x <= 4; x++) {
                 for (int z = -4; z <= 4; z++) {
