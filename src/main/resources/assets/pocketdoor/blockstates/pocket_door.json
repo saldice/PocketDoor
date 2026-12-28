@@ -122,3 +122,9 @@
     }
   }
 }
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "pocketdoor:item/pocket_door"
+  }
+}
