@@ -1,156 +1,78 @@
-{
-  "variants": {
-    "facing=east,half=lower,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_left"
-    },
-    "facing=east,half=lower,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_left_open",
-      "y": 90
-    },
-    "facing=east,half=lower,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_right"
-    },
-    "facing=east,half=lower,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_right_open",
-      "y": 270
-    },
-    "facing=east,half=upper,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_left"
-    },
-    "facing=east,half=upper,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_left_open",
-      "y": 90
-    },
-    "facing=east,half=upper,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_right"
-    },
-    "facing=east,half=upper,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_right_open",
-      "y": 270
-    },
-    "facing=north,half=lower,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_left",
-      "y": 270
-    },
-    "facing=north,half=lower,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_left_open"
-    },
-    "facing=north,half=lower,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_right",
-      "y": 270
-    },
-    "facing=north,half=lower,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_right_open",
-      "y": 180
-    },
-    "facing=north,half=upper,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_left",
-      "y": 270
-    },
-    "facing=north,half=upper,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_left_open"
-    },
-    "facing=north,half=upper,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_right",
-      "y": 270
-    },
-    "facing=north,half=upper,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_right_open",
-      "y": 180
-    },
-    "facing=south,half=lower,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_left",
-      "y": 90
-    },
-    "facing=south,half=lower,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_left_open",
-      "y": 180
-    },
-    "facing=south,half=lower,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_right",
-      "y": 90
-    },
-    "facing=south,half=lower,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_right_open"
-    },
-    "facing=south,half=upper,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_left",
-      "y": 90
-    },
-    "facing=south,half=upper,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_left_open",
-      "y": 180
-    },
-    "facing=south,half=upper,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_right",
-      "y": 90
-    },
-    "facing=south,half=upper,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_right_open"
-    },
-    "facing=west,half=lower,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_left",
-      "y": 180
-    },
-    "facing=west,half=lower,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_left_open",
-      "y": 270
-    },
-    "facing=west,half=lower,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_bottom_right",
-      "y": 180
-    },
-    "facing=west,half=lower,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_bottom_right_open",
-      "y": 90
-    },
-    "facing=west,half=upper,hinge=left,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_left",
-      "y": 180
-    },
-    "facing=west,half=upper,hinge=left,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_left_open",
-      "y": 270
-    },
-    "facing=west,half=upper,hinge=right,open=false": {
-      "model": "pocketdoor:block/pocket_door_top_right",
-      "y": 180
-    },
-    "facing=west,half=upper,hinge=right,open=true": {
-      "model": "pocketdoor:block/pocket_door_top_right_open",
-      "y": 90
+package com.pocketdoor;
+
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.Level;
+
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DoorBlock;
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.BlockSetType;
+import net.minecraft.world.level.material.MapColor;
+
+import net.minecraftforge.event.BuildCreativeModeTabContentsEvent;
+import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+@Mod(PocketDoor.MOD_ID)
+public class PocketDoor {
+
+    public static final String MOD_ID = "pocketdoor";
+
+    public static final ResourceKey<Level> POCKET_WORLD =
+        ResourceKey.create(
+            Registries.DIMENSION,
+            new ResourceLocation(MOD_ID, "pocket_world")
+        );
+
+    public static final DeferredRegister<Block> BLOCKS =
+        DeferredRegister.create(ForgeRegistries.BLOCKS, MOD_ID);
+
+    public static final DeferredRegister<Item> ITEMS =
+        DeferredRegister.create(ForgeRegistries.ITEMS, MOD_ID);
+
+    public static final RegistryObject<Block> POCKET_DOOR =
+        BLOCKS.register("pocket_door", () ->
+            new DoorBlock(
+                BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .strength(3.0F)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion(),
+                BlockSetType.OAK
+            )
+        );
+
+    public static final RegistryObject<Item> POCKET_DOOR_ITEM =
+        ITEMS.register("pocket_door", () ->
+            new BlockItem(
+                POCKET_DOOR.get(),
+                new Item.Properties()
+            )
+        );
+
+    public PocketDoor() {
+        IEventBus bus =
+            FMLJavaModLoadingContext.get().getModEventBus();
+
+        BLOCKS.register(bus);
+        ITEMS.register(bus);
+
+        bus.addListener(this::addCreative);
     }
-  }
-}
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "pocketdoor:item/pocket_door"
-  }
-}
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IEI",
-    "OPO",
-    "IEI"
-  ],
-  "key": {
-    "I": {
-      "item": "minecraft:iron_ingot"
-    },
-    "E": {
-      "item": "minecraft:ender_pearl"
-    },
-    "O": {
-      "item": "minecraft:obsidian"
-    },
-    "P": {
-      "item": "minecraft:oak_door"
+
+    private void addCreative(BuildCreativeModeTabContentsEvent event) {
+        if (event.getTabKey() == CreativeModeTabs.FUNCTIONAL_BLOCKS) {
+            event.accept(POCKET_DOOR_ITEM.get());
+        }
     }
-  },
-  "result": {
-    "item": "pocketdoor:pocket_door",
-    "count": 1
-  }
 }
