@@ -1,6 +1,5 @@
-
 {
-  "type": "minecraft:overworld",
+  "type": "pocketdoor:pocket_world",
   "generator": {
     "type": "minecraft:noise",
     "settings": "minecraft:overworld",
