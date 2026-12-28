@@ -1,15 +1,13 @@
-
 package com.pocketdoor;
 
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.DoorBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
-import net.minecraft.world.level.material.Material;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -32,7 +30,8 @@ public class PocketDoor {
         BLOCKS.register("pocket_door", () ->
             new DoorBlock(
                 BlockSetType.OAK,
-                BlockBehaviour.Properties.of(Material.WOOD)
+                BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
                     .strength(3.0F)
                     .sound(SoundType.WOOD)
                     .noOcclusion()
@@ -43,7 +42,7 @@ public class PocketDoor {
         ITEMS.register("pocket_door", () ->
             new BlockItem(
                 POCKET_DOOR.get(),
-                new Item.Properties().tab(CreativeModeTab.TAB_DECORATIONS)
+                new Item.Properties()
             )
         );
 
