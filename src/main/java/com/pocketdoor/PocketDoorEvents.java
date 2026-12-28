@@ -1,4 +1,3 @@
-
 package com.pocketdoor;
 
 import net.minecraft.core.BlockPos;
@@ -6,7 +5,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.DoorBlock;
 
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
@@ -17,8 +15,9 @@ public class PocketDoorEvents {
 
     @SubscribeEvent
     public static void onDoorClick(PlayerInteractEvent.RightClickBlock event) {
-        if (!(event.getLevel().getBlockState(event.getPos())
-                .getBlock() instanceof DoorBlock)) {
+
+        if (event.getLevel().getBlockState(event.getPos()).getBlock()
+                != PocketDoor.POCKET_DOOR.get()) {
             return;
         }
 
