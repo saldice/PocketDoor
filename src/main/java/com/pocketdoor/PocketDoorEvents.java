@@ -32,8 +32,7 @@ public class PocketDoorEvents {
         }
 
         ServerLevel destination =
-            player.serverLevel().getServer()
-                .getLevel(PocketDoor.POCKET_WORLD);
+            player.getServer().getLevel(PocketDoor.POCKET_WORLD);
 
         if (destination == null) {
             player.sendSystemMessage(
